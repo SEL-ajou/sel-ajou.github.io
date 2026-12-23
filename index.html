@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Soft Electronics Laboratory — 개편 통합 시안 (News · People)</title>
+  <title>Soft Electronics Laboratory (SEL) — Ajou University</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     :root {
@@ -30,70 +30,29 @@
       min-height: 100vh;
       transition: max-width 0.22s ease, margin 0.22s ease, border-radius 0.22s ease;
     }
-    .page-shell.mobile-mode {
-      max-width: 390px;
-      margin: 20px auto;
-      min-height: 780px;
-      border: 1px solid #B7BEC8;
-      border-radius: 24px;
-      overflow: hidden;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.12);
+    @media (max-width: 767px) {
+      .desktop-nav { display: none !important; }
+      .header-main { padding: 16px 20px !important; }
+      .layout-grid { display: block !important; padding: 24px 20px 48px !important; }
+      .sidebar-desktop { display: none !important; }
+      .sidebar-mobile { display: flex !important; }
+      .prof-hero { grid-template-columns: 1fr !important; gap: 20px !important; }
+      .prof-photo-frame { width: 152px !important; height: 190px !important; }
+      .award-row { grid-template-columns: 108px 1fr !important; gap: 14px !important; }
+      .award-thumb { height: 82px !important; }
+      .members-grid, .alumni-grid { grid-template-columns: 1fr !important; gap: 18px !important; }
+      .member-card-photo { width: 102px !important; height: 136px !important; }
+      .member-item { padding: 18px !important; gap: 16px !important; }
+      .undergrad-roster { grid-template-columns: 1fr !important; gap: 0 !important; }
+      .member-name-ko { font-size: 16px !important; }
+      .member-name-en { font-size: 12.5px !important; display: block; margin-left: 0 !important; }
+      .member-role { font-size: 12px !important; }
+      .member-topic { font-size: 13px !important; }
+      .cv-row { grid-template-columns: 1fr !important; gap: 2px !important; }
+      .page-h1 { font-size: 26px !important; }
+      .news-row { grid-template-columns: 1fr !important; gap: 12px !important; }
+      .news-thumb { height: 170px !important; }
     }
-
-    /* Mobile preview mode overrides */
-    .page-shell.mobile-mode .desktop-nav { display: none !important; }
-    .page-shell.mobile-mode .header-main { padding: 16px 20px !important; }
-    .page-shell.mobile-mode .top-bar { padding: 8px 20px !important; }
-    .page-shell.mobile-mode .layout-grid { display: block !important; padding: 24px 20px 48px !important; }
-    .page-shell.mobile-mode .sidebar-desktop { display: none !important; }
-    .page-shell.mobile-mode .sidebar-mobile { display: flex !important; }
-    .page-shell.mobile-mode .prof-hero {
-      grid-template-columns: 1fr !important;
-      gap: 20px !important;
-    }
-    .page-shell.mobile-mode .prof-photo-frame {
-      width: 152px !important;
-      height: 190px !important;
-    }
-    .page-shell.mobile-mode .research-fields-grid {
-      grid-template-columns: 1fr !important;
-      gap: 20px !important;
-    }
-    .page-shell.mobile-mode .award-row {
-      grid-template-columns: 108px 1fr !important;
-      gap: 14px !important;
-    }
-    .page-shell.mobile-mode .award-thumb {
-      height: 82px !important;
-    }
-    .page-shell.mobile-mode .members-grid,
-    .page-shell.mobile-mode .alumni-grid {
-      grid-template-columns: 1fr !important;
-      gap: 18px !important;
-    }
-    .page-shell.mobile-mode .member-card-photo {
-      width: 102px !important;
-      height: 136px !important;
-    }
-    .page-shell.mobile-mode .member-item {
-      padding: 18px !important;
-      gap: 16px !important;
-    }
-    .page-shell.mobile-mode .undergrad-roster {
-      grid-template-columns: 1fr !important;
-      gap: 0 !important;
-    }
-    .page-shell.mobile-mode .member-name-ko { font-size: 16px !important; }
-    .page-shell.mobile-mode .member-name-en { font-size: 12.5px !important; display: block; margin-left: 0 !important; }
-    .page-shell.mobile-mode .member-role { font-size: 12px !important; }
-    .page-shell.mobile-mode .member-topic { font-size: 13px !important; }
-    .page-shell.mobile-mode .cv-row {
-      grid-template-columns: 1fr !important;
-      gap: 2px !important;
-    }
-    .page-shell.mobile-mode .page-h1 { font-size: 26px !important; }
-    .page-shell.mobile-mode .news-row { grid-template-columns: 1fr !important; gap: 12px !important; }
-    .page-shell.mobile-mode .news-thumb { height: 170px !important; }
 
     /* Clean Editorial States */
     .side-btn {
@@ -195,16 +154,6 @@
 </head>
 <body>
   <div id="shell" class="page-shell">
-    <!-- Minimal Utility Bar -->
-    <div class="top-bar border-b border-[#D9DEE5] bg-[#F4F7FC] px-10 py-2 flex items-center justify-between text-[11.5px] text-[#4B5563]">
-      <span>Ajou University · Soft Electronics Laboratory</span>
-      <div class="flex items-center gap-3" role="group" aria-label="화면 크기 전환">
-        <button id="btn-pc" type="button" class="font-semibold text-[#1F2A5C] underline underline-offset-4 transition">PC</button>
-        <span class="text-[#d4d4d2]">/</span>
-        <button id="btn-mob" type="button" class="text-[#888888] hover:text-[#1F2A5C] transition">Mobile 390px</button>
-      </div>
-    </div>
-
     <!-- Deep Navy Editorial Header (Unified with Lab Renewal Theme #1F2A5C) -->
     <header class="header-main border-b border-[#16204A] px-10 py-5 bg-[#1F2A5C] text-white">
       <div class="flex items-baseline justify-between gap-6">
@@ -225,11 +174,11 @@
       <!-- Left Minimal Index -->
       <aside class="sidebar-desktop hidden md:block md:col-span-2">
         <div class="sticky top-10">
-          <div class="text-[11px] uppercase tracking-[0.14em] text-[#999999] mb-3">3. News</div>
+          <div class="text-[11px] uppercase tracking-[0.14em] text-[#999999] mb-3">News</div>
           <ul class="space-y-2.5 text-[13.5px] mb-7">
             <li><button type="button" data-tab="news" class="side-btn block w-full text-left">News &amp; Events</button></li>
           </ul>
-          <div class="text-[11px] uppercase tracking-[0.14em] text-[#999999] mb-3 pt-5 border-t border-[#D9DEE5]">4. People</div>
+          <div class="text-[11px] uppercase tracking-[0.14em] text-[#999999] mb-3 pt-5 border-t border-[#D9DEE5]">People</div>
           <ul class="space-y-2.5 text-[13.5px]">
             <li><button type="button" data-tab="professor" class="side-btn active block w-full text-left">Sungjun Park</button></li>
             <li><button type="button" data-tab="members" class="side-btn block w-full text-left">Members</button></li>
@@ -252,7 +201,7 @@
         <section id="tab-news" class="hidden">
           <div class="flex flex-wrap items-baseline justify-between gap-4 pb-6 border-b border-[#D9DEE5] mb-6">
             <div>
-              <div class="text-[11.5px] uppercase tracking-[0.14em] text-[#888888] mb-1">3. News &amp; Events</div>
+              <div class="text-[11.5px] uppercase tracking-[0.14em] text-[#888888] mb-1">News &amp; Events</div>
               <h1 class="page-h1 text-[32px] font-bold tracking-tight text-[#1F2A5C]">News &amp; Events</h1>
             </div>
             <div class="flex flex-wrap items-center gap-5 text-[13px]">
@@ -827,8 +776,8 @@
       document.querySelectorAll('.top-nav-btn').forEach(btn => {
         const on = btn.dataset.tab === tabName;
         btn.className = on
-          ? 'top-nav-btn text-[#1F2A5C] font-semibold'
-          : 'top-nav-btn hover:text-[#1F2A5C] transition';
+          ? 'top-nav-btn text-white font-semibold border-b-2 border-white pb-0.5'
+          : 'top-nav-btn text-[#CBD5E1] hover:text-white transition';
       });
     }
 
@@ -847,23 +796,6 @@
         });
       });
     });
-
-    const shell = document.getElementById('shell');
-    const btnPc = document.getElementById('btn-pc');
-    const btnMob = document.getElementById('btn-mob');
-
-    function setViewport(isMobile) {
-      shell.classList.toggle('mobile-mode', isMobile);
-      btnPc.className = isMobile
-        ? 'text-[#888888] hover:text-[#1F2A5C] transition'
-        : 'font-semibold text-[#1F2A5C] underline underline-offset-4 transition';
-      btnMob.className = isMobile
-        ? 'font-semibold text-[#1F2A5C] underline underline-offset-4 transition'
-        : 'text-[#888888] hover:text-[#1F2A5C] transition';
-    }
-
-    btnPc.addEventListener('click', () => setViewport(false));
-    btnMob.addEventListener('click', () => setViewport(true));
   </script>
 </body>
 </html>
