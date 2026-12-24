@@ -2117,32 +2117,6 @@
               </p>
             </div>
 
-            <!-- Core Research & Representative Works -->
-            <div>
-              <div class="flex items-end justify-between mb-3">
-                <div>
-                  <div class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Research Fields</div>
-                  <h2 class="text-lg font-bold text-slate-900">Core Research &amp; Representative Works</h2>
-                </div>
-                <button type="button" data-action="go-pubs" class="text-xs font-semibold text-blue-700 hover:underline">All Publications ↗</button>
-              </div>
-              <div class="grid sm:grid-cols-3 gap-4">
-                ${[
-                  { img: ASSETS.figElastomer, meta: "NATURE ELECTRONICS · 2023", title: "Skin-Conformal Electronics & HMI", desc: "피부 밀착형 초박막 센서 기반 실시간 모션 인식", div: "elastomer" },
-                  { img: ASSETS.figOpd, meta: "NATURE COMMUN. '25 · MSER '26", title: "Organic Optoelectronics & Sensors", desc: "근적외선 유기 광검출기(OPD) 및 하이브리드 센서", div: "opd" },
-                  { img: ASSETS.figOect, meta: "ADV. FUNCT. MATER. '26 · PMS '27", title: "Ultraflexible Bio & Neuromorphic", desc: "OECT 및 초박막 시냅스 기반 웨어러블 컴퓨팅", div: "oect" }
-                ].map(card => `
-                  <button type="button" data-action="open-division" data-div="${card.div}" class="card-hover text-left rounded-xl border border-slate-200 bg-white overflow-hidden">
-                    <img src="${card.img}" alt="${card.title}" class="w-full h-32 object-cover" />
-                    <div class="p-3.5">
-                      <div class="text-[10px] font-bold text-blue-700">${card.meta}</div>
-                      <div class="text-xs font-bold text-slate-900 mt-1">${card.title}</div>
-                      <div class="text-[11px] text-slate-600 mt-1">${card.desc}</div>
-                    </div>
-                  </button>
-                `).join("")}
-              </div>
-            </div>
 
             <!-- Professional Career & Education -->
             <div id="prof-cv">
