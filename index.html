@@ -617,7 +617,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     .sel-rows > li { border-bottom: 1px solid var(--line); }
     .sel-item { display: grid; grid-template-columns: 252px minmax(0, 1fr); gap: 32px; align-items: center; padding: 24px 0; color: var(--ink); }
     .sel-item.is-text { grid-template-columns: minmax(0, 1fr); padding-left: 284px; }
-    .sel-item-date { display: block; color: var(--quiet); font-size: 13.5px; line-height: 1.5; }
+    .sel-item-date { display: block; color: var(--link); font-size: 13.5px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; }
     .sel-item-title { display: block; text-wrap: balance; margin-top: 5px; color: var(--sel-navy); font-size: 18.5px; font-weight: 650; line-height: 1.5; letter-spacing: -.01em; word-break: keep-all; overflow-wrap: anywhere; }
     a.sel-item:hover .sel-item-title, .sel-lead:hover .sel-lead-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
     .sel-item-sub { display: block; margin-top: 7px; color: var(--body); font-size: 15px; line-height: 1.7; word-break: keep-all; overflow-wrap: anywhere; }
@@ -743,28 +743,37 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     .sel-counts strong { display: block; color: var(--link); font-size: 34px; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
     .sel-counts span { display: block; margin-top: 4px; color: var(--body); font-size: 14.5px; line-height: 1.5; }
     .sel-counts button:hover span { text-decoration: underline; text-underline-offset: 4px; }
-    .sel-crew { margin-bottom: 64px; scroll-margin-top: 96px; }
-    .sel-crew > h2 { margin-bottom: 20px; color: var(--sel-navy); font-size: 26px; font-weight: 700; line-height: 1.35; letter-spacing: -.02em; }
-    .sel-crew ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
-    .sel-crew li { display: flex; flex-direction: column; padding: 20px; border-top: 2px solid #aabfd6; background: #f3f6fa; }
-    .sel-person { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 18px; align-items: start; }
-    .sel-face { display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #fff; }
+    .sel-crew { margin-bottom: 72px; scroll-margin-top: 96px; }
+    .sel-crew > h2, .sel-awards > h2 { margin-bottom: 22px; color: var(--sel-navy); font-size: 32px; font-weight: 600; line-height: 1.3; letter-spacing: -.03em; }
+    .sel-crew ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+    .sel-crew li { display: flex; flex-direction: column; padding: 20px 20px 22px; border-top: 2px solid #a9bfd8; background: #f3f7fb; }
+    .sel-face { display: block; width: 132px; aspect-ratio: 3 / 4; overflow: hidden; background: #fff; }
     .sel-face img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-    .sel-crew h3 { color: var(--sel-navy); font-size: 20px; font-weight: 700; line-height: 1.35; letter-spacing: -.01em; }
-    .sel-crew h3 span { display: block; margin-top: 1px; color: var(--quiet); font-size: 14px; font-weight: 400; letter-spacing: 0; }
-    .sel-person p { margin-top: 9px; color: var(--ink); font-size: 14px; line-height: 1.55; }
-    .sel-person p.is-note { color: var(--link); font-weight: 600; }
-    .sel-person p.is-now { color: var(--link); font-size: 16.5px; font-weight: 650; }
-    .sel-person p.is-tba { color: var(--quiet); font-size: 14px; font-weight: 400; }
-    .sel-crew li:only-child { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 40px; }
-    .sel-crew li:only-child .sel-person { flex: 0 0 300px; }
-    .sel-crew li:only-child .sel-degrees { flex: 1; margin: 0; padding: 4px 0 4px 40px; border-top: 0; border-left: 1px solid #d3dce6; }
-    .sel-degrees { margin-top: 18px; padding-top: 14px; border-top: 1px solid #d9e1ea; }
-    .sel-degrees p { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 8px; color: var(--body); font-size: 13px; line-height: 1.6; }
+    .sel-who { margin-top: 16px; }
+    .sel-crew h3 { color: var(--sel-navy); font-size: 20px; font-weight: 600; line-height: 1.35; letter-spacing: -.015em; }
+    .sel-crew h3 span { margin-left: 9px; color: var(--quiet); font-size: 14px; font-weight: 400; letter-spacing: 0; white-space: nowrap; }
+    .sel-who p { margin-top: 5px; color: var(--body); font-size: 15px; line-height: 1.55; }
+    .sel-who p.is-role { color: var(--link); font-size: 14px; font-weight: 600; }
+    .sel-who p.is-now { margin-top: 9px; color: var(--link); font-size: 16.5px; font-weight: 650; }
+    .sel-who p.is-tba { color: var(--quiet); font-size: 14px; font-weight: 400; }
+    .sel-degrees { margin-top: 14px; padding-top: 14px; border-top: 1px solid #d3dee9; }
+    .sel-degrees p { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 6px; color: var(--body); font-size: 13px; line-height: 1.6; }
     .sel-degrees p + p { margin-top: 4px; }
     .sel-degrees p > span:first-child { color: var(--quiet); }
     .sel-degrees time { white-space: nowrap; }
     .sel-mail { margin-top: auto; padding-top: 14px; font-size: 13.5px; overflow-wrap: anywhere; }
+    /* 졸업생은 사진 옆에 이름과 옮겨 간 곳 */
+    .is-alumni li { display: grid; grid-template-columns: 116px minmax(0, 1fr); column-gap: 18px; align-content: start; }
+    .is-alumni .sel-face { width: 116px; aspect-ratio: 4 / 5; }
+    .is-alumni .sel-who { margin-top: 0; }
+    .is-alumni h3 span { display: block; margin: 1px 0 0; }
+    .is-alumni .sel-degrees { grid-column: 1 / -1; margin-top: 18px; }
+    .is-alumni li:only-child { grid-column: 1 / -1; grid-template-columns: 116px 200px minmax(0, 1fr); align-items: center; }
+    .is-alumni li:only-child .sel-degrees { grid-column: 3; margin: 0; padding: 4px 0 4px 40px; border-top: 0; border-left: 1px solid #d3dee9; }
+    .sel-team .sel-link { margin-top: 18px; font-size: 15px; }
+    .sel-awards { margin-bottom: 64px; scroll-margin-top: 96px; }
+    .sel-awards > h2 { margin-bottom: 0; }
+    .sel-awards > p { margin: 8px 0 22px; color: var(--body); font-size: 15.5px; line-height: 1.7; }
     .sel-people-foot { padding-top: 22px; border-top: 1px solid var(--line); color: var(--body); font-size: 15px; line-height: 1.8; }
     .sel-people-foot button { color: var(--link); font-weight: 500; }
     .sel-people-foot button:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -845,11 +854,21 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
       .sel-counts strong { font-size: 28px; }
       .sel-counts span { margin-top: 1px; font-size: 13.5px; }
       .sel-crew { margin-bottom: 46px; }
-      .sel-crew > h2 { margin-bottom: 14px; font-size: 21px; }
+      .sel-crew > h2, .sel-awards > h2 { margin-bottom: 14px; font-size: 23px; }
       .sel-crew ul { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-      .sel-crew li, .sel-crew li:only-child { display: block; padding: 16px; }
-      .sel-crew li:only-child .sel-degrees { margin-top: 16px; padding: 12px 0 0; border-top: 1px solid #d9e1ea; border-left: 0; }
-      .sel-person { grid-template-columns: 100px minmax(0, 1fr); gap: 16px; }
+      .sel-crew li, .is-alumni li:only-child { display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 16px; align-content: start; align-items: start; padding: 16px; }
+      .sel-face, .is-alumni .sel-face { width: 104px; }
+      .sel-who { margin-top: 0; }
+      .sel-crew h3 { font-size: 18px; }
+      .sel-crew h3 span { display: block; margin: 1px 0 0; }
+      .sel-who p { font-size: 14px; }
+      .sel-who p.is-role { font-size: 13.5px; }
+      .sel-degrees, .sel-mail, .is-alumni li:only-child .sel-degrees { grid-column: 1 / -1; }
+      .is-alumni li:only-child .sel-degrees { margin-top: 16px; padding: 12px 0 0; border-top: 1px solid #d3dee9; border-left: 0; }
+      .sel-awards { margin-bottom: 44px; }
+      .sel-awards > h2 { margin-bottom: 0; }
+      .sel-awards > p { margin-bottom: 14px; font-size: 14px; }
+      .sel-team .sel-link { margin-top: 10px; }
     }
   </style>
 </head>
@@ -2364,7 +2383,8 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
       "이한비": "data:image/webp;base64,UklGRqgaAABXRUJQVlA4IJwaAABQswCdASogAW8BPm0ylEakIyImqpILgNANiWcgvomO46aFSO5v8Chem22s5vbcu7r+Z23fZhMMiD4bkvwtCystUBnA6vHDyYsEDsmFULljzMwnIOUM/gocOUr+xCy+NFxN/HFGgl1e8ohrKwTx7wrpSZHrQaGHsZR4QSbwae81OWCyrtJStWR4blSSNmkdN0wAOpsgUrFqmHGkty0sOW2ZCknPndERhAJfBnJ1bhQPWJQI5+FajXffhrgsPPaaWXfKe+gun2nqQBJAwkBGsZ+mrbMNzzxHA49GZhq+EFZ3MBK7zUeV0UY+5uaVJzuA78weWP1N/1Zg20qsExaf3PkOquvjzRZ5U9oscpqgze0IHNpObgsABrpfRtAtHXKg9E2BHMjRmUiZ02FbMV5AyS2Dns9UtBWFGeuQEgS/QA95C3V7r9ZTasicyH60gsgQBLgP87gO4hux9c9wLHewlAOuMv6/WuAXKXO683IaLvPwwZsAHzmYSDTR+S+mlpCkgAWY7EEu+leWml9zqbIsFG1M3hSaPSOn22OtQdnEwa/6f5hS/Pgu7ok2nRAD19bnKhiswQdOXh6vyWGAN5xNP0X1Y7TYWPjSwH85eJ+lbCQiF3My+w/jcVYQzIbuPTHv7k+nCxKiIoKvKTD2wSziKqL54Fx/OVmBNd5s4gbobwtX9NpQlDvxVg58hpOS9DfqIfuf67DdrRNRp7ncV8fMAps2yaVU5Zuli8mH8PKDY7Ei5HDE1F2VKPiU420rEBaqtgJjdp3zm54g/fWHU5Vj824NKwaPyP5iASGtnM/Xae1yUpqjKX+VQcc3uK3hTbcHCH2IHM/76JbVlxr4XMa2MRQmdmLJ28ySMr72+FL26EbNZpKoJwIVz9Xhr+FPlatrEEs7MNwxtHUdJpxqbMylaqrbGBg0UzfJHGVxLoo97r1LERHwGBd0LQwYBN0lR4ZYEpTpvKyQ3gva/v7h9RrmSzu9VWju94goYbfvgpO/MupdvX79n4VVcizB4/5+qRLpmwXj+H22B9phBUgypA0ZBQyd/cOoiCpm06surKC5BCdPGljiOwnLZDsVCK/l04IoEXainV0Y0wGJWWLLacBYp24XtJaYkElSd/W4maZsRxXNNX18Z0oLxJwBoKEs1o98DRoMqg7r3g2jb6CTU4nP/dcfIdeExFMoroHLSi5+bjdIe8R97jtkuAQ+5hZkLCy0z/ph+G4D5hoaI8yL3OUnZtXdX+1DwV7uhxe+y/Y6TVfi/mEhcFHYrHjou/lfnjD3iqxlqm2aK+FBPXLSWITaIuPjD+w8bI1q6W+pvQtN0ylWu7DoMZTG2C3S+v/nJaXDorNx9g51FvUeAQmxB63HqO8s802hlbk5AfBrHD5aZxH5ELjywMYYnsLnoiq41gIysNmy7SnstdNeo4nhIkM+CqTyRdg3bKMbW2pYUyTBtORprihhC/MDlol0RvBAj+wfmwicjbsHuQylVz8HjW1ehTxWCp0vFPTAD4858Tn2dayQZb2EXzQGctnH1UR7VodiK2ZsxHPmMNiYAubTVIg2yIk3+gdl1mJFjyfLQfVf5x4VrW+iNqSdoXyr1qPNPjKfYYCBbsY01E0ygRRpmpuyJ4Vf0WZ7cASYsKWFEamviOxYWcC1SB0HQoe8j6TkoDi0KdBDeDxOF2oInVMjZPQNBV3vm6vbc3gjMvcJM8VB1jRT0zIgQD36N2Lt+lAhmjq0sHTEHyZpjfPK27PwiGSwLZheesi9HdSB84T7j/N0dR/Zuk5iyHa7BHl79Rb3jp7jwh0L0UfgJHi+N73WvH2XgJah6Q3m9+HXjxYPd0cK5h3NJOP8pIaqg/Um2jxTNXbdQeje/HBsxfBmhcuNElEMNDJc34lIAojxEdWKS7aZzxlG0rfXsrOaYHMSCeCzzMyewaC3kAAA/vgdO93KRNoYKQAeJXNWi4HshvfrRhRdVzlKN8+l5MgrXnTOHSobLXuCZEwmaHOPDE4eBteT93ymVBvbWe7KcH54ylCAE8F/ff9OUMR8YmsVjaN96DgWsiXRQrlBRC8Qr9ZgYGZpfgAQ/5hS7BAZGnD7ff2qlzCn2acpE3dr65XJYeESDYJEYXWBpkow/6OqTjK9hlf5vRvTMS/Z9e/+4VRDltcQ3Cc8PxFG/WG5vVtPm5KYMIpA0St8lu2sfqPIqyMs3+BAz6GHpp/ScG5Su57c59vmpIowGglqAtFut9ZK6PI1eaguD75GDK3ymkah5crFzCpZ4pEIqn1TAAABxH4Ss+oebCkRGHvf9m64Rlyh9HIJANS0eQMtirObHUYQH4j9xMpXrbgEvF8BhzcmA8V6ToUHy/3cgDSSJn1Lpx5Qe5vUUfVmFtHpmb5fPmtcjlZnPmaOTrhMKljA6mmptfuYmlH1aExa9fkbozT/CsUA5E25uq8DGqdEiIYelyYru0JeRY88/aicQ1Yh6O25ObYmyJLYEnN+P+DXpyN6Od3r/28ZfxvH/6WMfepZfyMG3Bk2O3zxxuzjvzkBfml3UhYQEuh+tGzZcrfwPJK9KfBkI59wCYfpnZCCi+2USALwNABRGktaSxXsq5wfhXjaGDnm53jEFbvmtGe1oYh0M5evEMXL5o/qw+iVq5f2uZ4iDTqtrrpJZgYRYI6mcWQw5QV7myLQzKFkkUXO/GUDUHEElbrNygD13eI2axd6K5nkFlnsJO6VYfb/+tbUHLOtJbFAhxKvgvjUtLlFmYcqFfV0C5fWuTOkUVLnRcpFmnJLtdbf+H/9gEIxqEfCCWDNCrZ87M5DSbOyk7nKqxexTrQ9Pt9RiTUd8V7/2kkapqd+eMVi19BSLR9zrxXfcPIXHTh/DaYN6xlk+BdlJ8Yjx5CdUfv7sBUp811sujr38tpMnYFL0IhpL6UMeNY9RhGbP8eanUxqLFzAtDszARIGs19KZRxEzcMbADANAAqhyGR6AAAEwup1cyFjJTa8mg2c27y6MV0Xc/ihj9oWCMGm1dY3BmtBZO2CmIyfni0K+eRHfZKSWFcpuVemralkoqPDCGw95zKh1qqqHveP5BJlDozWsA9R4ykFOrlrB2TB5PMjUW6h5b1Y3q+QVJZdm/VG8FzwVwW7W7Va7tV/3xofBWviRaSS+F1CZF1le/VWoR6eaFZR3oddxMhYmkisbrtoizdjpipFPrkJKs+r/WY+F6HVqNEHdizToZNvenFCD2VhrfBKyc5VNfGniKtAuatpBKTI0LSxHhImVGAdLH7bV/nTARH03T2clUA7WrF2ycwgDz2QLsP0G3Usir873xXaWSToshsahWjNhqSm6x0q+6JzhoheLBIXptHtyXE5XAORAMMAcGEzpZENg+EAiTcC85PYJ3bwFvkkwhmjQnx8FVLURHGyrZvRwfIqC7+nIL5NXGObcVPzFq6XN0WlFI9WksIyy5HsTVwAO1s/KSU40oQ4pK5KFPHDVJXQEynWiwhDhSlhWY6QohoL54tIUc7aMAD5dO7WNTdmJSKHUE3c5f2h/DWi9hkfAudz35y21P55Ny87WPOmieboq7KMYtW2uDA23bs/ACYc1PGHePEEBqt/dGAjSdD4apfnpT46A3kJ8m1Qn0U6CluN7YqP6h17+r6b1pCxokI0OYwbNK4uzUvKfTyqXWZHkLVbQmhhUx4Qk8arL0Yrp5uy6sTVZ17R1NJ7S24EgOlHsL96wkNYxLEzP7Xok+J0HUZ5FPDP3st03+vbe2VLN6tKu9RAdyOB8ykFhFbloAe1BT18snstuuILLNe8J/36vlGMTKFS7nLNrh80DAEIj70fxwlP/nKYp3YfGl+9uy+qCGpL37q8zPkPdY+YR6HKTIaiocK+wPvbi4W9g9W7uZ86Gkjo/fe0nN1KmTPucrfHPezYnQadwwq0aKtpQAYOrCT3IMLA/VW/hQvT6gYAWmFXWU92ZTUsLt+oxh85DI8mh4gUQ2Vxem3w0IDpD3B9ulWBVSC7VJUKTrZU8rv6twSQo/AAOv1z0Q6UzOCWvbWpny/RulXpE4oRmjxbu5kUa9XLDbkyknj6KPm9r+N9XqkRIF9M2ToC8BkuhbVnUdIpJIEPO/2ZQTuQPp0P+X7bWJDRwNNDdIO3yPWW/J2tlyeyceJH61k7j7wYyMV/t/8+hgqUPQLSP4QsrlTU57J+4VdtTruFl6IBtTTkN/q9v8klB8hmeSR7Vp/H8zMbbqoaHeqYb69gzkBxkcEaK3gtqygEjJiZMBq0kIrYbuN8aKXTy4YQumAZrXTy3BI2vzbbJxYCCeeVlG98GhCzuh43scBC1+j15/zUUowlBgAx16QNmhaU+hdn3O+9rR2soUb60YAl3kOWygdfu/nFBXHA2idPYvMMF34FwPy4lEyr2p96TNu2dIQichM/d/HBw3LtyC7toxQJhDh8kdOiR7oSVJhLlztdyHKW9pAikXLaiFM2HBGOCQFOgBU6HX1sC3DZ/43jmQofofXAOKN+m5+cqJnmOHVlJQi0PPPi5zBwPMu6g0E4oGkpKQxTOqV0/Q0I7rvlZZUwr3gs6xv81NeftMSyDXMS5lcrmAuv5M7R30CYaBb30VEKvyL8DTGh7qqZV4PrcbUKI23mVg3/JgN2psDM0yA4MaIGy2MZkWorHJUSuGM+0u+dt6QnpAASHdxQrtcO5zEd05hUrmoAMEKfykrPQRSOtsBq3JF2npGpdQkSfGtOVf0EvsDp/H2aTIvo73bGS4zsgB4o8IWDHD7wfbixrFHVIOmcrO6nfOdEjdqFZhlyFbKglRnxhqIf9CXzleFNrnwYXAd4F4YdyjzahCL6pImscoQjx8p/Iv3Q3ir2gHVaQ0EO7ppGWpks1Rg2sXO9WPJ1JkyOabZi0iwRyTiK3+jphCU0k4B/rsEq7IvGWW6pO5FXlE+Inli+EtAiCT9WuEax06vpz9Bfu8wyeZiVxjYk4BNtylue+fy25OcZ4VB60SUscD3Ekyj33Yiu6oGSwsT3xUJVxfB+fmrlR0b4B4veircZ5nzmXA5mQCAVNMlzYFcFOdyasyZXzYJ7JBNiQfFPSXpzEcubkz3zQLg9blKJPS+pDKtN5TYeWrFzdcnKG2eMkWogRK94t4t0/q/8TyTOQzPgkZC+v/tX1oBqNO/zHNKjW20mcoRLHu49nxiiamMOi+tyGqPNw6f+YA0t7xW9hMjElz1FkTivGsdcLgToHHKs0VRQFt+P7pvsJSPJyuuNPVMXYNOfhvejkCSkp0umJU5rpbW485SNB94j1xNelv7SZxFwrmSXysNkq8UlFukVqXLTuY+7mNG3HpKox+vsIcjwXbItTfKZBRozDW+HLGb1/SjHxdyqTodhVqHwXqCq6IsNwzkCwuKCP2YIjgMHy8YgjDxUOk73Uw4NBObDWB/lb83Gj83mSrp7R2wmnoPGm3ShMnq60oDxABTIIPVObYdsHtezfuyK7yShAENpiVa729iOd8yZ12ariLP/+00mVxCxlpBwQgIvHAdEzGODc5Vm/UxaabOjXJHYnH6v3hEv8P5S+mIaoeyR/NN8rYinCeuG8471Hk26D9ZQoMWovgZMpNwfE7OAuPWKDLpK2aojNhYUuSaIUzMPmLQDfG8Kp6Jnp9+w0eWYXo4BkNRwUSdGvIe/6LxnzXnr4qbNsn5zSelduT9qCVL/PQXV0CWFg/5ZfMeycSCfVYJh5FB0IfAfVPhB2TNn/cAhXi+PdZW7K24zANX+U2nDPp2aEBlj9ESxyNdjX1xPwVQKKTtb2/FvxZDTX9oFePQjSD0nDUv2lO/qg1daKei+v9yb/9u9BbCSTEVkmqA7lAQgleSNZtDrdy0Px1yfbj1Qipby8fKTWMcUdie2RgTjnb5NAT7uiyQ11x6yPdAGXMAAyeNR2FxHcjYqQgSYePU8qn2Tax3YHq/f1Jw89K7LPSQoYVyKTkLH/yWNURnDef5ZM2W357GWu5JSQxVikXzaexFzrdh9mTf0449FrfdfBnKCb4Ijbf+hQt0cTH3k2DpcOBscxEccr7LBQCYPfqsmyLC5DzcCxnEQAakodIlD5A745MWLw/l1FpppVut7/EstWIkMmcozCQ8tIO1BET1I9a3m1mI/uyu0QrOCszPP6TEt6YlYepTlQXm+7fQUj46BfW+JrZr6t0gOCfS7+koEEsfzlqEuFrx4Sa9OEHrMECTiL1+xqMNmf19M9aiA56TC7MxvIcf+nu2qQF2EtsGUCP8qP9NCv3W4L+roz5sTO2T2FVx+7aJ6BISytzqUbOuur8LA92oZWc2hlfjIuHT8ltfG4BZgWU+fshLALhTv94Bpp90fXfi5k1PbvKR+/nbx2SU8b6KE878N88WWPCRSynnKUB9ghUc2NTj0hNTLF9y2wlT7UwHMuwF+ydoabSZ7XRlTO87k0N/gKAgosEP9HjXuG9Eihge2XEF95R9M8nJJubGaawEEa5NIct6kxpTjbgyGvb6oYaz+iqrWlkNA730H8WE6Yv2HeqkQcAW58vIvKf8s8u/pIhGW1w6N4qYklA04Y/4eNU0j3l7pBy6pwxdmuHN3uiAJ5n8e/HqbeOu0alCQaWma6b1bqL27aeZ9dvzIKlaT/MWdvaKx943vbaOZa5IbgJIpQqrYuzatjLlSpDoCA9B3zx1pP1fN/L2Va0jasI3fTVBeTzcCX+jGytYnB3z5728Tv4T12ayW0CALJIAnQDvavOHmo+wG47pIG7PXkwf67aTUoMzcc6WhZzLYFm+hU+mDsSMhO9c1zU43SNEWVlSrP8TUMsLXxb/e41FliLgmJ0FbedPzF91+zz+88FUT0ZHpC0OPiwI3ViGB72VMWjSnWR1WFFU55U27sRdrDJ/C5fFrqgIC81qfQZangLCThVQDmL21QnKERKjXfeFcva2hR1WQQ4A95pJpOcfSjjbuQvtTUTmGMqRdKpRLpRBh7+zoC/0bUPJhL0UwhofEPcZT6IcnBtqjfxpY+Bu5qqW8zW28RkVL/05VXnq4lkmHZF8mVnfOJW23umV6iSWapMlgGApvvTzUZeRCUk7Pe8VCATMe6t9buayxERh62IGtr2NMYmuOdp1MiGB+EmiuRk1VPxj2h29KGgKWrOx6Tm8DSHVNYt619doyGybMi/u0+Mp/KfdOjPetHQBcWCC/jczNQTw2WklZVgaYlWTCZZcnW45U7ipkcy0w5vXFTRzLgUIzaMsPVKmSCB5Lv5aGWDHebySwvJwJE/JtkvzByIG2+Nv//QXI0zF8/fq56kEKpVPi7rux1+fMwSqo6+hOSTnLIC3TWlv2Zlu5MIyT6Qia5OO8yFvzcK2KDuHrl8ArbI7wNOOA7huOdoYjYNjOH6FeTtShCILazb9RNN2R9DLVW3Z6TAduwJnpX+UZEiACDoKVLSwWeM9NfxPoqfieL+rbQ6dloi46RDOjvdPMGR2CSxlSqE+Xu29cKA01i4T9X9A7QIZOyXhderweQDvzbwOM5Fuw9vz6tutjD/+EJanzxupBDiEtzogXX4CU2reTlE+efASHZh6RS1MJnlejA2pzOHkgKEXZMEz8uk7WI2J2cVLz0OuuLXMHhHggREk+zzlTWKJrW9JDyhm7H7R1vT+nMJxk65YHrMT8AfYvHOHqNpydDgxHXGfHE8KmB81aGijaRbNNnenoKvYhHSW64vZ91aC9KuMmuNaocyNnGGHvthRgiTGJy8ccFh5BuqqYo/h3ibTZ4tH6OajzjdFZBna6kaMk+WhUp6C5HETAcfWQOREi+ozXOwy5UFeecGjDjZFdo4roGT1Kfvz8IpRdWsRhv6dvHUPNiM4N3j7PGMI0vcXPmi059D5rJffJQbqE4dyCJkRDhmHi8RaLgEPXgohdYzCjtA0/6U8Z35/GdybxcdRzStJzCFcWv5dv1jsLvBRZzVMAVyqK0fiDZSmWOqyadVaUh4Drc1h3HHc8wGmmHEoh/MwYuDXaa5/bqitxPDQVHF5VpjzUN5D04w022JI19PNY+z977+ssdJmFjhEl9I6DuCWqwT+t3yMhpWso8/6uHghtlz2dgd8tcTLPUq/umksmuOrKMZwqtaf923iF83uylHwADb50HbPPruE06EuMdfqJBEiOF8C8hJ4lr8PTPAVxKD+/eWQCDgczcSmwy6dsLCbCEOHGWji+hnNkiGl3U7IKjDHRvWB8j4YyKj8uvPKYQqnMfS3Z69EZ+MVKMZUsMNzsW2qY/gHbwYafBkWGSpDnghLHnb9vKER9NT/3upblam1+5XoEIuUiKvwtfaBlI0xJfvOG0lS0dShiUj/9ZZq0adhOteNdl/Py1LDYgCYfYPZ47CZRLYWiMnWwd1Jdq6FKllmm4YOyTfrrIiTciIc/3Nxyr19EYRkAPxOmexbiGJQrfTOWJIFnJmknkLv8mB9YGQjHIKWuuMw4wcC9xdd3c0Ad1fknFebgb+Gg/mLnJYBwg2P4gdlVBqvzt9zNDXyXicOsunP2xpLc9J2QjYfM0aEzFqLqV6fELELi6gmZBSkAppyfxjVjZGkcCLPfl6gxta60xMS+IQfwFoVOgPLn1OlPA1tyrIsSzttJTuFQ9kAoR0/ssz5f9Oe4cQoQbfU+mkFHftvlnckuWDcBdqT0C3oS0wjwKmTMLH45/E03QBNccLS+M2/3e3hzNIU3PDJRQpxPjGWuJG2vqnx7zJEcr1AQJORbdLcz9yHxs9SRHcFsLGnTnvl1x+bCgHPDvvByyMVsuIvVjWQ7BjnAuTzi54EPwL23hMICozDXAn/H5UO3zM/EWVJfvHQOAnohw4bWRTAKO39x8PKY3W0/TtF4AMA476VYPS5QgYRpMtU4Sx8SDXK2rdNDHH6f1uMcxn/rG3rp8mPKGvE0q6tgEWaHk464cCDuu1+2yJcJKexOzR4FGFzLlJCsWGabONm5JnGvgC5SbrvPt6F48d/Mjcc228oX7GntseqbNsycvxbKA7zOi4pDT4FYLpoup9EnNnnpdq5EgE8/+Iy1afnr0FEyJwCav60b+39iMWl1L5chwqzLtjf4AxSBWrGfgl1qDCeIfEjvUHLHUw1dOOdsFYvRdX4HZhZqRy2v2jlNCexWSOf+xtHRjZIQxK7dE+eOxz0AAA=="
     };
 
-    // 구성원. degrees는 공식 사이트의 Education을 그대로 옮긴 줄입니다.
+    // 구성원. degrees는 공식 사이트의 Education을 그대로 옮긴 줄입니다. 파란 줄의 과정과 시작 연도는 degrees에서 읽어 옵니다.
+    //   note: 파란 줄 뒤에 붙는 말(방문 연구, 랩장 등)
     const MEMBERS = [
       { group: "postdoc", nameKo: "최준규", nameEn: "Jun-Gyu Choi", topic: "Metal oxide & neuromorphic bioelectronics", email: "jungyuchoi93@gmail.com",
         degrees: [["Ph.D.", "Materials Science and Engineering, GIST"], ["M.S.", "Materials Science and Engineering, GIST"], ["B.S.", "Chemistry, GIST College"]] },
@@ -2377,11 +2397,11 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
         degrees: [["Ph.D.", "Intelligence Semiconductor Engineering, Ajou University (2023.03–)"], ["M.S.", "Electrical and Computer Engineering, Ajou University (2021.03–)"], ["B.S.", "Electrical and Computer Engineering, Ajou University"]] },
       { group: "phd", nameKo: "이정훈", nameEn: "Junghoon Lee", topic: "EUV lithography & hybrid photoresists", email: "leejh8273@ajou.ac.kr",
         degrees: [["Ph.D.", "Intelligence Semiconductor Engineering, Ajou University (2024.09–)"], ["M.S.", "Materials Science and Engineering, Korea University (2008.03–2010.02)"], ["B.S.", "Advanced Materials Science and Engineering, Sungkyunkwan University (1995.03–2002.02)"], ["Career", "PL, Material Technology Team, Samsung Electronics"]] },
-      { group: "phd", nameKo: "백석현", nameEn: "Seokhyeon Baek", topic: "Sol-gel metal oxide thin-film transistors", email: "rightnow123@ajou.ac.kr", note: "Visiting researcher, imec, Belgium (2026.10–)",
-        degrees: [["Ph.D.", "Intelligence Semiconductor Engineering, Ajou University (2024.09–)"], ["M.S.", "Intelligence Semiconductor Engineering, Ajou University (2022.09–)"], ["B.S.", "Electrical and Computer Engineering, Ajou University"]] },
-      { group: "phd", nameKo: "김재현", nameEn: "Jae-Hyun Kim", topic: "Stretchable organic photodetectors & NIR communication", email: "erer441234@ajou.ac.kr", note: "Visiting researcher, RIKEN, Japan (2026.03–)",
-        degrees: [["Ph.D.", "Intelligence Semiconductor Engineering, Ajou University (2025.03–)"], ["M.S.", "Intelligence Semiconductor Engineering, Ajou University (2023.03–)"], ["B.S.", "Electrical and Computer Engineering, Ajou University"]] },
-      { group: "phd", nameKo: "원종현", nameEn: "Jonghyun Won", topic: "1-D fiber organic electrochemical transistors", email: "wonjh0129@ajou.ac.kr", note: "Lab manager",
+      { group: "phd", nameKo: "백석현", nameEn: "Seokhyeon Baek", topic: "Sol-gel metal oxide thin-film transistors", email: "rightnow123@ajou.ac.kr", note: "visiting researcher at imec",
+        degrees: [["Visiting", "imec, Belgium (2026.10–)"], ["Ph.D.", "Intelligence Semiconductor Engineering, Ajou University (2024.09–)"], ["M.S.", "Intelligence Semiconductor Engineering, Ajou University (2022.09–)"], ["B.S.", "Electrical and Computer Engineering, Ajou University"]] },
+      { group: "phd", nameKo: "김재현", nameEn: "Jae-Hyun Kim", topic: "Stretchable organic photodetectors & NIR communication", email: "erer441234@ajou.ac.kr", note: "visiting researcher at RIKEN",
+        degrees: [["Visiting", "RIKEN, Japan (2026.03–)"], ["Ph.D.", "Intelligence Semiconductor Engineering, Ajou University (2025.03–)"], ["M.S.", "Intelligence Semiconductor Engineering, Ajou University (2023.03–)"], ["B.S.", "Electrical and Computer Engineering, Ajou University"]] },
+      { group: "phd", nameKo: "원종현", nameEn: "Jonghyun Won", topic: "1-D fiber organic electrochemical transistors", email: "wonjh0129@ajou.ac.kr", note: "lab manager",
         degrees: [["Ph.D.", "Intelligence Semiconductor Engineering, Ajou University (2026.03–)"], ["M.S.", "Intelligence Semiconductor Engineering, Ajou University (2024.03–)"], ["B.S.", "Electrical and Computer Engineering, Ajou University"]] },
 
       { group: "ms", nameKo: "박정재", nameEn: "Jeongjae Park", topic: "Optical data storage & solution-processed oxide TFTs", email: "parkcass0408@ajou.ac.kr",
@@ -2400,7 +2420,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
       { group: "undergrad", nameKo: "김정록", nameEn: "Jungrok Kim", topic: "Metal oxide devices", email: "wjdfhr0705@ajou.ac.kr" },
       { group: "undergrad", nameKo: "노지오", nameEn: "Gio Noh", topic: "Stretchable interconnects & batteries", email: "gionoh@ajou.ac.kr" }
     ];
-    const MEMBER_GROUPS = [["postdoc", "Postdoctoral Researchers"], ["phd", "Ph.D. Students"], ["ms", "M.S. Students"], ["undergrad", "Undergraduate Researchers"]];
+    const MEMBER_GROUPS = [["postdoc", "Postdoctoral Researchers"], ["phd", "Doctoral Researchers"], ["ms", "Master’s Researchers"], ["undergrad", "Undergraduate Researchers"]];
 
     const ALUMNI = [
       { group: "postdoc", nameKo: "황철진", nameEn: "Chul Jin Hwang", now: "Inha University", degrees: [["Ph.D.", "College of Pharmacy, Ajou University (2019–2022)"], ["B.S.", "Division of Robotics, Kwangwoon University (1998–2005)"], ["Career", "Senior Engineer, Flash Memory Design Team, Samsung (2005–2017)"]] },
@@ -2414,7 +2434,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
       { group: "ms", nameKo: "곽태현", nameEn: "Taehyun Kwak", now: "LG Energy Solution", degrees: [["M.S.", "Electrical and Computer Engineering, Ajou University (2021.03–2023.02)"]] },
       { group: "ms", nameKo: "이한비", nameEn: "Hanbee Lee", now: "Wonik IPS", degrees: [["M.S.", "Electrical and Computer Engineering, Ajou University (2020.09–2022.08)"]] }
     ];
-    const ALUMNI_GROUPS = [["postdoc", "Postdoctoral Researchers"], ["ms", "M.S. Graduates"]];
+    const ALUMNI_GROUPS = [["postdoc", "Former Postdoctoral Researchers"], ["ms", "Master’s Graduates"]];
 
     // 교수님 페이지. 소개글은 공식 사이트(sites.google.com/view/softelectronics/members/sungjun-park) 원문 그대로입니다.
     const PROFESSOR = {
@@ -3463,10 +3483,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     function professorHtml() {
       const P = PROFESSOR;
       const honors = NEWS.filter(n => n.honor);
-      const awards = NEWS.filter(n => n.award);
-      const sections = [["bio", "Biography"], ["education", "Education"], ["career", "Professional Experience"], ["service", "Editorial & Academic Memberships"], ["honors", "Honors & Awards"], ["students", "Student & Researcher Awards"]];
-      const awardRows = y => awards.filter(n => yearOf(n) === y).map(awardRow).join("")
-        + AWARDS_ONLY.filter(a => a.year === y).map(a => itemRow({}, a)).join("");
+      const sections = [["bio", "Biography"], ["education", "Education"], ["career", "Professional Experience"], ["service", "Editorial & Academic Memberships"], ["honors", "Honors & Awards"]];
       return `
           <div class="sel-band">
             <div class="sel-prof">
@@ -3541,74 +3558,82 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
               </div>`).join("")}
             </div>
           </section>
-
-          <section class="sel-cv" id="prof-students">
-            <h2>Student &amp; Researcher Awards</h2>
-            <div>
-              <p class="sel-cv-note">2021년부터 연구실 학생과 연구원이 받은 상입니다. 줄을 누르면 자세한 글을 볼 수 있습니다.</p>
-              ${yearsIn(awards).map(y => yearFold("award", y, awardRows(y))).join("")}
-            </div>
-          </section>
       `;
     }
 
-    function personHtml(m, words) {
+    // 한 사람. 사진, 영문 이름과 한글 이름, 연구 주제, 파란 줄(과정과 맡은 일), 학력, 이메일 순서입니다.
+    function personHtml(m) {
+      const now = (m.degrees || []).map(([label, text]) => [label, /\((\d{4})\.\d\d–\)$/.exec(text)]).find(([label, year]) => year && label.endsWith("."));
+      const role = [now ? `${now[0]} program since ${now[1][1]}` : "", m.note || ""].filter(Boolean).join(", ");
       return `
               <li>
-                <div class="sel-person">
-                  <span class="sel-face"><img src="${FACES[m.nameKo]}" alt="${m.nameKo}"></span>
-                  <div>
-                    <h3>${m.nameKo}<span>${m.nameEn}</span></h3>
-                    ${words}
-                  </div>
+                <span class="sel-face"><img src="${FACES[m.nameKo]}" alt="${m.nameEn}"></span>
+                <div class="sel-who">
+                  <h3>${m.nameEn}<span>${m.nameKo}</span></h3>
+                  ${m.topic ? `<p>${txt(m.topic)}</p>` : ""}
+                  ${role ? `<p class="is-role">${role}</p>` : ""}
+                  ${m.now ? `<p class="is-now${m.now === "TBA" ? " is-tba" : ""}">${m.now}</p>` : ""}
                 </div>
                 ${m.degrees ? `<div class="sel-degrees">${m.degrees.map(([label, text]) => `<p><span>${label}</span><span>${text.replace(/\([^)]*\)$/, "<time>$&</time>")}</span></p>`).join("")}</div>` : ""}
                 ${m.email ? `<p class="sel-mail"><a class="sel-link" href="mailto:${m.email}">${m.email}</a></p>` : ""}
               </li>`;
     }
 
-    function crewHtml(name, groups, list, words) {
+    function crewHtml(name, groups, list) {
       return groups.map(([key, label]) => `
-          <section class="sel-crew" id="${name}-${key}">
+          <section class="sel-crew is-${name}" id="${name}-${key}">
             <h2>${label}</h2>
-            <ul>${list.filter(m => m.group === key).map(m => personHtml(m, words(m))).join("")}</ul>
+            <ul>${list.filter(m => m.group === key).map(personHtml).join("")}</ul>
           </section>`).join("");
     }
 
     // 화면 맨 위: 왼쪽 글, 오른쪽 단체 사진
-    function teamHtml(title, words, photo, caption, position) {
+    function teamHtml(title, words, photo, caption, position, link = "") {
       return `
           <div class="sel-team">
             <div>
               <h2>${title}</h2>
               <p>${words}</p>
+              ${link}
             </div>
             <figure class="sel-figure">
-              <button type="button" data-action="zoom" data-photo="${photo}" aria-label="단체 사진 크게 보기">${photoTag(photo, caption, `object-position:${position}`)}</button>
+              <button type="button" data-action="zoom" data-photo="${photo}" aria-label="Enlarge the group photo">${photoTag(photo, caption, `object-position:${position}`)}</button>
               <figcaption>${caption}</figcaption>
             </figure>
           </div>`;
     }
 
+    // 학생·연구원 수상 실적. 졸업생이 재학 중에 받은 상도 함께 나옵니다.
+    function studentAwardsHtml() {
+      const awards = NEWS.filter(n => n.award);
+      const rows = y => awards.filter(n => yearOf(n) === y).map(awardRow).join("")
+        + AWARDS_ONLY.filter(a => a.year === y).map(a => itemRow({}, a)).join("");
+      return `
+          <section class="sel-awards" id="members-awards">
+            <h2>Student &amp; Researcher Awards</h2>
+            <p>Awards won by SEL students and researchers since 2021. Select a row to read the full story.</p>
+            ${yearsIn(awards).map(y => yearFold("award", y, rows(y))).join("")}
+          </section>`;
+    }
+
     function membersHtml() {
       return `
-          ${teamHtml("Current Members", "박성준 교수와 함께 연구하는 박사후연구원, 대학원생, 학부연구생을 소개합니다.", "ws26a", "2026년 8월 28일, 광교산 워크숍", "center 60%")}
+          ${teamHtml("Current Members", "The postdocs, graduate students, and undergraduates working with Prof. Sungjun Park.", "ws26a", "SEL Workshop at Gwanggyosan, August 2026", "center 60%",
+            `<button type="button" class="sel-link" data-action="jump" data-target="members-awards">Student &amp; Researcher Awards</button>`)}
           <ul class="sel-counts">
             ${MEMBER_GROUPS.map(([key, label]) => `
             <li><button type="button" data-action="jump" data-target="members-${key}"><strong>${MEMBERS.filter(m => m.group === key).length}</strong><span>${label}</span></button></li>`).join("")}
           </ul>
-          ${crewHtml("members", MEMBER_GROUPS, MEMBERS, m => `${m.note ? `<p class="is-note">${m.note}</p>` : ""}<p>${txt(m.topic)}</p>`)}
-          <p class="sel-people-foot">
-            학생과 연구원의 수상 실적은 <button type="button" data-action="go-student-awards">Student &amp; Researcher Awards</button>에서,
-            대학원과 박사후연구원 지원 안내는 <button type="button" data-action="go-join">Join Us</button>에서 볼 수 있습니다.
-          </p>
+          ${crewHtml("members", MEMBER_GROUPS, MEMBERS)}
+          ${studentAwardsHtml()}
+          <p class="sel-people-foot">For graduate and postdoctoral openings, see <button type="button" data-action="go-join">Join Us</button>.</p>
       `;
     }
 
     function alumniHtml() {
       return `
-          ${teamHtml("Alumni", "연구실을 거쳐 간 분들과 지금 계신 곳을 소개합니다.", "gap1", "2025년 8월, 졸업생과 재학생이 함께한 가평 워크숍", "center 72%")}
-          ${crewHtml("alumni", ALUMNI_GROUPS, ALUMNI, a => `<p class="is-now${a.now === "TBA" ? " is-tba" : ""}">${a.now}</p>`)}`;
+          ${teamHtml("Alumni", "Former members of the lab, and where they went next.", "gap1", "Workshop in Gapyeong with our alumni, August 2025", "center 72%")}
+          ${crewHtml("alumni", ALUMNI_GROUPS, ALUMNI)}`;
     }
 
     function renderJoin() {
@@ -3975,8 +4000,6 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
         navigate("people", { peopleSub: actionBtn.dataset.sub });
       } else if (act === "jump") {
         document.getElementById(actionBtn.dataset.target).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
-      } else if (act === "go-student-awards") {
-        navigate("people", { peopleSub: "professor", jump: "prof-students" });
       } else if (act === "zoom") {
         zoomPhoto(actionBtn.dataset.photo);
       } else if (act === "close-photo") {
