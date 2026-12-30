@@ -633,26 +633,33 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     .sel-fold .sel-rows > li:last-child { border-bottom: 0; }
 
     /* 소식 상세: 모든 글이 같은 모양 */
-    .sel-article { width: min(960px, calc(100% - 48px)); margin: 36px auto 0; color: var(--ink); }
-    .sel-article h1 { margin: 24px 0 0; text-wrap: pretty; color: var(--sel-navy); font-size: 29px; font-weight: 700; line-height: 1.45; letter-spacing: -.02em; word-break: keep-all; overflow-wrap: anywhere; }
+    .sel-article { width: min(1060px, calc(100% - 48px)); margin: 30px auto 0; color: var(--ink); }
+    .sel-article h1 { margin: 24px 0 0; text-wrap: pretty; color: var(--sel-navy); font-size: 31px; font-weight: 700; line-height: 1.4; letter-spacing: -.02em; word-break: keep-all; overflow-wrap: anywhere; }
     .sel-article-date { display: block; margin-top: 8px; padding-bottom: 18px; border-bottom: 1px solid var(--line); color: var(--quiet); font-size: 15px; line-height: 1.6; }
-    .sel-article-main { display: grid; grid-template-columns: 430px minmax(0, 1fr); gap: 44px; align-items: start; margin-top: 30px; }
-    .sel-article-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
     .sel-figure { margin: 0; }
     .sel-figure button { display: block; width: 100%; cursor: zoom-in; }
     .sel-figure img { width: 100%; height: auto; background: var(--mist); }
     .sel-figure figcaption { margin-top: 10px; color: var(--quiet); font-size: 13.5px; line-height: 1.6; word-break: keep-all; }
-    .sel-article-photos .sel-figure { grid-column: 1 / -1; }
-    .sel-article-photos .is-half { grid-column: auto; }
-    .sel-article-photos .is-doc img { border: 1px solid var(--line); }
-    .sel-article-photos figcaption { margin-top: 5px; font-size: 13px; }
-    .sel-article-body { margin-top: -7px; }
-    .sel-article-body:only-child { grid-column: 1 / -1; max-width: 720px; }
-    .sel-article-body p { margin: 0 0 18px; font-size: 16.5px; line-height: 1.9; word-break: keep-all; overflow-wrap: anywhere; }
+    .sel-photos { display: flex; gap: 12px; align-items: flex-start; margin-top: 24px; }
+    .sel-photos .sel-figure { min-width: 0; }
+    .sel-photos figcaption { margin-top: 6px; font-size: 13px; }
+    .sel-photos.is-one .sel-figure { flex: 1; }
+    .sel-photos.is-one img { max-height: 560px; object-fit: cover; }
+    .sel-photos.is-whole img { max-height: none; background: #fff; }
+    .sel-photos.is-three { display: grid; grid-template-columns: 703fr 345fr; grid-template-rows: repeat(2, minmax(0, 1fr)); aspect-ratio: 1060 / 527; }
+    .sel-photos.is-three .sel-figure, .sel-photos.is-three button, .sel-photos.is-three img { height: 100%; }
+    .sel-photos.is-three .sel-figure:first-child { grid-row: 1 / -1; }
+    .sel-photos.is-three img { object-fit: cover; }
+    .sel-photos.is-row .is-doc img { outline: 1px solid #ccd5df; outline-offset: -1px; }
+    .sel-photos.is-mat { justify-content: center; gap: 36px; padding: 28px; background: var(--sel-navy); }
+    .sel-photos.is-mat img { width: auto; max-width: 100%; height: 540px; background: none; }
+    .sel-photos.is-mat .sel-figure:not(.is-doc) img { width: 720px; object-fit: cover; }
+    .sel-article-body { margin-top: 26px; }
+    .sel-article-body p { margin: 0 0 16px; font-size: 17.5px; line-height: 1.9; word-break: keep-all; overflow-wrap: anywhere; }
     .sel-article-body .is-link { margin-bottom: 4px; font-size: 15px; }
     .sel-back { color: var(--link); font-size: 15px; font-weight: 500; }
     .sel-back:hover { text-decoration: underline; text-underline-offset: 4px; }
-    .sel-near { margin-top: 60px; border-top: 1px solid var(--line); }
+    .sel-near { margin-top: 44px; border-top: 1px solid var(--line); }
     .sel-near a { display: flex; gap: 22px; padding: 13px 2px; border-bottom: 1px solid var(--line); color: var(--ink); font-size: 15px; line-height: 1.6; }
     .sel-near span { flex: none; color: var(--quiet); }
     .sel-near b { font-weight: 500; word-break: keep-all; overflow-wrap: anywhere; }
@@ -785,7 +792,6 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
       .sel-prof h2 { font-size: 34px; }
       .sel-prof-cols { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 18px; }
       .sel-cv { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 42px 0; }
-      .sel-article-main { grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 32px; }
       .sel-year { grid-template-columns: 84px minmax(0, 1fr); }
       .sel-item { grid-template-columns: 210px minmax(0, 1fr); gap: 24px; }
       .sel-item.is-text { padding-left: 234px; }
@@ -808,12 +814,15 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
       .sel-article { width: calc(100% - 32px); margin-top: 24px; }
       .sel-article h1 { margin-top: 18px; font-size: 23px; }
       .sel-article-date { margin-top: 6px; padding-bottom: 14px; font-size: 14px; }
-      /* 휴대폰: 첫 사진, 글, 남은 사진 순서 */
-      .sel-article-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
-      .sel-article-photos { display: contents; }
-      .sel-article-body { grid-column: 1 / -1; order: 1; margin-top: 8px; }
-      .sel-article-photos .sel-figure { order: 2; }
-      .sel-article-photos .sel-figure:first-child { order: 0; }
+      /* 휴대폰: 첫 사진은 폭 전체, 남은 사진은 그 아래 나란히 */
+      .sel-photos { gap: 8px; margin-top: 18px; }
+      .sel-photos.is-row { flex-wrap: wrap; }
+      .sel-photos.is-row .sel-figure:first-child { flex: 1 0 100% !important; }
+      .sel-photos.is-mat { gap: 10px; padding: 16px; }
+      .sel-photos.is-mat img, .sel-photos.is-mat .sel-figure:not(.is-doc) img { width: 100%; height: auto; max-height: 420px; object-fit: contain; }
+      .sel-photos.is-three { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; aspect-ratio: auto; }
+      .sel-photos.is-three .sel-figure:first-child { grid-row: auto; grid-column: 1 / -1; }
+      .sel-article-body { margin-top: 18px; }
       .sel-article-body p { font-size: 16px; line-height: 1.85; }
       .sel-near { margin-top: 40px; }
       .sel-near a { gap: 14px; font-size: 14.5px; }
@@ -2065,7 +2074,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
         title: "이인호·백석현·이형범, ICT 챌린지 2024 최종 우승·과기정통부 장관상 수상",
         lead: "고품질 심전도 모니터링 시스템으로 전국 69개 팀 가운데 1위에 올랐습니다.",
         place: "스페이스쉐어 서울역센터",
-        photos: [["ict", "ICT 챌린지 2024 시상식"]], crop: "center 58%",
+        photos: [["ict", "ICT 챌린지 2024 시상식"]], crop: "center 58%", focus: "center 12%",
         body: [
           "이인호, 백석현, 이형범 학생의 심박 케어팀이 9월 25일 스페이스쉐어 서울역센터에서 열린 ICT 챌린지 2024에서 최종 우승해 과학기술정보통신부 장관상을 수상했습니다. 팀은 고품질 심전도 모니터링 시스템을 직접 구현해 발표했습니다.",
           "정보통신기획평가원과 대학ICT연구센터협의회가 주관한 이 대회는 ‘일상에 스며드는 디지털 혁신’을 주제로 열렸습니다. 전국 27개 대학에서 69개 팀, 207명의 석·박사과정 학생이 참가해 9월 23일부터 사흘 동안 결과물을 발표하고 시연했습니다."
@@ -2158,7 +2167,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
         title: "손가락 움직임을 읽는 전자피부 센서, Nature Electronics 게재",
         lead: "손가락 관절에 붙여 허공에 쓴 숫자까지 알아보는 전자소자 연구가 논문으로 나왔습니다.",
         place: "Nature Electronics",
-        photos: [["ne23", "손가락 글씨 인식 시스템과 손가락 관절에 붙인 소자 (논문 그림)"]], crop: "center 20%",
+        photos: [["ne23", "손가락 글씨 인식 시스템과 손가락 관절에 붙인 소자 (논문 그림)"]], crop: "center 20%", whole: true,
         body: [
           "손가락 움직임을 실시간으로 인식하는 피부 밀착형 전자소자 연구가 ‘Real-time finger motion recognition using skin-conformable electronics’라는 제목으로 Nature Electronics에 실렸습니다.",
           "손가락 관절에 붙는 아주 얇은 소자를 만들어, 손가락을 굽히고 펴는 움직임과 허공에 쓴 글씨를 전기 신호로 바꿨습니다. 이 신호를 신경망으로 학습시켜 어떤 숫자를 썼는지 알아내는 시스템을 제안했습니다.",
@@ -2171,7 +2180,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
         title: "IC ME&D 2023 Best Poster Award 수상",
         lead: "광주 GIST에서 열린 국제학술대회에서 포스터상을 받았습니다.",
         place: "GIST, 광주",
-        photos: [["icmed23", "Best Poster Award 상장을 들고"]], crop: "center 62%",
+        photos: [["icmed23", "Best Poster Award 상장을 들고"]], crop: "center 62%", focus: "center 66%",
         body: [
           "연구실이 5월 18일부터 20일까지 광주 GIST에서 열린 제33회 분자전자소자 국제학술대회(IC ME&D 2023)에서 Best Poster Award를 수상했습니다."
         ],
@@ -2756,24 +2765,30 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
       `;
     }
 
-    // 상세 글은 모두 같은 모양입니다: 제목, 날짜, 사진 왼쪽, 글 오른쪽
-    function newsFigure([key, caption], half) {
+    // 상세 글은 모두 같은 모양입니다: 제목, 날짜, 폭을 꽉 채운 사진, 글
+    function newsFigure([key, caption], wide, focus) {
       const credit = (caption.match(/\((사진: .+|논문 그림)\)$/) || [])[1];   // 출처가 있는 사진만 아래에 적습니다
-      const cls = `sel-figure${half ? " is-half" : ""}${PHOTOS[key].doc ? " is-doc" : ""}`;
       return `
-              <figure class="${cls}">
-                <button type="button" data-action="zoom" data-photo="${key}" aria-label="사진 크게 보기: ${txt(caption)}">${photoTag(key, caption)}</button>${credit ? `
+              <figure class="sel-figure${PHOTOS[key].doc ? " is-doc" : ""}"${wide ? ` style="flex:${(wide * 10).toFixed(2)} 1 0"` : ""}>
+                <button type="button" data-action="zoom" data-photo="${key}" aria-label="사진 크게 보기: ${txt(caption)}">${photoTag(key, caption, focus && `object-position:${focus}`)}</button>${credit ? `
                 <figcaption>${txt(credit)}</figcaption>` : ""}
               </figure>`;
+    }
+
+    function photoBlock(n) {
+      if (!n.photos.length) return "";
+      const ratio = ([key]) => PHOTOS[key].w / PHOTOS[key].h;
+      // 상장만 있거나 세로 사진 한 장이면 남색 바탕 위에 통째로, 나머지는 높이를 맞춰 폭을 꽉 채웁니다
+      const mat = n.photos.every(([key]) => PHOTOS[key].doc) || (n.photos.length === 1 && ratio(n.photos[0]) < .9);
+      const three = n.photos.length === 3 && n.photos.every(p => ratio(p) > 1.2);   // 가로 사진 세 장은 큰 사진 하나와 작은 사진 둘
+      const kind = mat ? "is-mat" : three ? "is-three" : n.photos.length === 1 ? "is-one" : "is-row";
+      return `<div class="sel-photos ${kind}${n.whole ? " is-whole" : ""}">${n.photos.map(p => newsFigure(p, kind === "is-row" && ratio(p), (kind === "is-one" || (mat && !PHOTOS[p[0]].doc)) && (n.focus || n.crop))).join("")}
+          </div>`;
     }
 
     function renderNewsArticle() {
       const i = NEWS.findIndex(n => n.id === state.newsId);
       const n = NEWS[i];
-      // 세로로 긴 상장이 다른 사진과 함께 있거나, 남은 가로 사진이 두 장이면 반 칸씩 놓습니다
-      const wide = ([key]) => PHOTOS[key].w > PHOTOS[key].h;
-      const pair = n.photos.slice(1).filter(wide).length > 1;
-      const half = (p, k) => n.photos.length > 1 && (wide(p) ? k > 0 && pair : k > 0 || PHOTOS[p[0]].doc);
       const near = (item, label, cls) => item ? `
             <a href="#news/${item.id}" data-news="${item.id}" class="${cls}"><span>${label}</span><b>${txt(item.title)}</b></a>` : "";
       return `
@@ -2781,13 +2796,10 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
           <a href="#news" data-news="" class="sel-back">News &amp; Events 목록으로</a>
           <h1>${txt(n.title)}</h1>
           <time class="sel-article-date" datetime="${n.date.replace(/\./g, "-")}">${n.date}</time>
-          <div class="sel-article-main">
-            ${n.photos.length ? `<div class="sel-article-photos">${n.photos.map((p, k) => newsFigure(p, half(p, k))).join("")}
-            </div>` : ""}
-            <div class="sel-article-body">
-              ${n.body.map(p => `<p>${txt(p)}</p>`).join("\n              ")}
-              ${(n.links || []).map(([label, url]) => `<p class="is-link"><a class="sel-link" href="${url}" target="_blank" rel="noopener noreferrer">${txt(label)}</a></p>`).join("\n              ")}
-            </div>
+          ${photoBlock(n)}
+          <div class="sel-article-body">
+            ${n.body.map(p => `<p>${txt(p)}</p>`).join("\n            ")}
+            ${(n.links || []).map(([label, url]) => `<p class="is-link"><a class="sel-link" href="${url}" target="_blank" rel="noopener noreferrer">${txt(label)}</a></p>`).join("\n            ")}
           </div>
           <nav class="sel-near" aria-label="다른 소식">
             ${near(NEWS[i + 1], "이전 글", "is-prev")}
